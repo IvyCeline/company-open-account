@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>?????????????????????????????????</title>
+  <script src="pdf-lib.min.js"></script>
+  <style>
+    :root {
+      --bg: #f9f9fb;
+      --panel: #ffffff;
+      --ink: #333333;
+      --muted: #666666;
+      --line: #dddddd;
+      --brand: #1a5dbb;
+      --brand-2: #1a5dbb;
+      --danger: #b42318;
+      --focus: #1a5dbb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      background-color: var(--bg);
+      padding: 40px;
+      color: var(--ink);
+      max-width: 800px;
+      margin: auto;
+    }
+
+    main {
+      width: 100%;
+    }
+
+    header {
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      color: var(--brand);
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    nav {
+      text-align: right;
+      margin-bottom: 12px;
+    }
+
+    nav a {
+      color: var(--brand);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+    }
+
+    section,
+    fieldset {
+      border: 1px solid #e1e4ea;
+      border-radius: 4px;
+      background: var(--panel);
+      margin: 0;
+      padding: 16px;
+    }
+
+    section > h2,
+    fieldset > legend {
+      margin: 0 0 15px;
+      color: var(--brand);
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    fieldset > legend {
+      padding: 0 6px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      align-items: end;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    .span-3 {
+      grid-column: span 3;
+    }
+
+    .field {
+      min-width: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 14px;
+      line-height: 1.35;
+      font-weight: bold;
+      color: var(--ink);
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 40px;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      padding: 10px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid rgba(26, 93, 187, 0.18);
+      border-color: var(--focus);
+    }
+
+    .checkline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      padding-top: 20px;
+    }
+
+    .checkline input {
+      width: 18px;
+      min-height: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+    }
+
+    .checkline label {
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .people {
+      display: grid;
+      gap: 15px;
+    }
+
+    .person {
+      background: var(--panel);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 8px 0 0;
+    }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 4px;
+      padding: 0 20px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    button.secondary {
+      background: #e6e9ee;
+      color: #263241;
+    }
+
+    button.primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .status {
+      min-height: 20px;
+      color: var(--danger);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .status.success {
+      color: var(--brand-2);
+    }
+
+    .result-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      padding: 0 16px;
+      background: #eaf1fb;
+      color: var(--brand);
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: 100%;
+      }
+
+      body {
+        padding: 20px;
+      }
+
+      nav {
+        margin-top: 10px;
+      }
+
+      .toolbar,
+      .grid,
+      .grid.three {
+        grid-template-columns: 1fr;
+      }
+
+      .span-2,
+      .span-3 {
+        grid-column: span 1;
+      }
+
+      section,
+      fieldset {
+        padding: 14px;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>?????????????????????</h1>
+        <p class="subtitle">Corporate Customer Registration Form</p>
+      </div>
+    </header>
+
+    <form id="companyForm">
+      <section>
+        <h2>????????????</h2>
+        <div class="toolbar">
+          <div class="field">
+            <label for="openingDate">???????????? / Opening Date *</label>
+            <input type="date" id="openingDate" required />
+          </div>
+          <div class="field">
+            <label for="personCount">??????/???????????? / People *</label>
+            <select id="personCount" required>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+          <div class="status" id="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Section A ????????????</h2>
+        <div class="grid">
+          <div class="field span-2">
+            <label for="companyName">Full Name as shown on Certificate of Incorporation / ??????????????? *</label>
+            <input id="companyName" autocomplete="organization" required />
+          </div>
+          <div class="field">
+            <label for="acnAbn">ACN/ABN / ????????? *</label>
+            <input id="acnAbn" required />
+          </div>
+          <div class="field">
+            <label for="incorporationDate">Date of Incorporation / ???????????? *</label>
+            <input type="date" id="incorporationDate" required />
+          </div>
+          <div class="field span-2">
+            <label for="registeredAddress">Registered Office Address / ???????????? *</label>
+            <input id="registeredAddress" required />
+          </div>
+          <div class="field span-2">
+            <label for="businessAddress">Principle Business Address / ???????????? *</label>
+            <input id="businessAddress" required />
+          </div>
+          <div class="checkline span-2">
+            <input type="checkbox" id="sameBusinessAddress" />
+            <label for="sameBusinessAddress">???????????????????????????</label>
+          </div>
+          <div class="field">
+            <label for="businessPhone">Business Phone / ???????????? *</label>
+            <input id="businessPhone" required />
+          </div>
+          <div class="field">
+            <label for="companyEmail">Email Address / ???????????? *</label>
+            <input type="email" id="companyEmail" required />
+          </div>
+          <div class="field span-2">
+            <label for="businessScope">Company Business Scope / ?????????????????? *</label>
+            <input id="businessScope" required />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Section B / D ?????????????????????</h2>
+        <div class="people" id="peopleContainer"></div>
+      </section>
+
+      <div class="actions">
+        <a id="resultLink" class="result-link" hidden target="_blank" rel="noopener">?????? / ?????? PDF</a>
+        <button type="reset" class="secondary">??????</button>
+        <button type="button" class="primary" id="generatePdf">?????? PDF</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const PERSON_FIELDS = [
+      ["surname", "Surname / ???", "text", true, ""],
+      ["givenName", "Given Name / ???", "text", true, ""],
+      ["dob", "Date of Birth / ????????????", "date", true, ""],
+      ["mobile", "Mobile / ??????", "text", false, ""],
+      ["address", "Residential Address / ????????????", "text", true, "span-2"],
+      ["suburb", "Suburb / ???", "text", true, ""],
+      ["state", "State / ???", "text", true, ""],
+      ["postcode", "Postcode / ??????", "text", true, ""],
+      ["country", "Country / ??????", "text", true, ""],
+      ["phone", "Home/Biz Number / ??????/????????????", "text", false, ""],
+      ["email", "Email / ????????????", "email", false, "span-2"],
+      ["ratio", "Ratio / ???????????? %", "number", true, ""],
+      ["nationality", "Nationality / ??????", "text", true, ""],
+      ["idType", "ID Type / ????????????", "text", true, ""],
+      ["idNumber", "ID Number / ????????????", "text", true, ""],
+      ["idExpiry", "ID Expire Date / ??????????????????", "date", true, ""]
+    ];
+
+    const COMPANY_POSITIONS = {
+      companyName: { page: 0, x: 78, y: 614.7, width: 430, size: 10.5 },
+      acnAbn: { page: 0, x: 168, y: 594.2, width: 155 },
+      incorporationDate: { page: 0, x: 240, y: 571.5, width: 95 },
+      registeredAddress: { page: 0, x: 251, y: 549.8, width: 286 },
+      businessAddress: { page: 0, x: 254, y: 523.6, width: 282 },
+      businessPhone: { page: 0, x: 206, y: 496.9, width: 130 },
+      companyEmail: { page: 0, x: 199, y: 474.6, width: 320 },
+      businessScope: { page: 0, x: 273, y: 453.7, width: 250 }
+    };
+
+    const DIRECTOR_POSITIONS = [
+      { page: 0, surname: [143.2, 386.9, 145], givenName: [383.1, 386.9, 125], dob: [195.9, 364.7, 86], mobile: [371.1, 364.7, 130], address: [223.6, 343, 310], suburb: [135.1, 321.8, 150], state: [351.3, 321.8, 90], postcode: [151.8, 301.5, 75], country: [375.4, 301.6, 125], phone: [245.9, 280.4, 130], email: [160.8, 259, 360] },
+      { page: 0, surname: [143.2, 196.6, 145], givenName: [383.1, 196.6, 125], dob: [195.9, 174.4, 86], mobile: [371.1, 174.4, 130], address: [223.6, 152.7, 310], suburb: [135.1, 131.4, 150], state: [351.3, 131.4, 90], postcode: [151.8, 111.1, 75], country: [375.4, 111.1, 125], phone: [245.9, 89.9, 130], email: [160.8, 68.7, 360] },
+      { page: 1, surname: [143.2, 720.6, 145], givenName: [383.1, 720.6, 125], dob: [195.9, 698.4, 86], mobile: [371.1, 698.4, 130], address: [223.6, 676.7, 310], suburb: [135.1, 655.4, 150], state: [351.3, 655.4, 90], postcode: [151.8, 635.3, 75], country: [375.4, 635.3, 125], phone: [245.9, 614, 130], email: [160.8, 592.7, 360] }
+    ];
+
+    const SHAREHOLDER_POSITIONS = [
+      { page: 2, surname: [143.2, 660.2, 145], givenName: [383.1, 660.2, 125], dob: [195.9, 638, 86], ratio: [159.3, 616.2, 42], nationality: [304.8, 616.3, 82], idType: [481.2, 616.3, 56], idNumber: [184.8, 595.1, 110], idExpiry: [439.5, 596.3, 82, 9], address: [223.6, 573.7, 310], suburb: [135.1, 552.3, 150], state: [351.3, 552.3, 90], postcode: [151.9, 532.1, 75], country: [375.4, 532.1, 125] },
+      { page: 2, surname: [143.2, 482.8, 145], givenName: [383.1, 482.6, 125], dob: [195.9, 461.9, 86], ratio: [159.3, 438.8, 42], nationality: [304.8, 438.9, 82], idType: [481.2, 438.9, 56], idNumber: [184.8, 417.6, 110], idExpiry: [439.5, 418, 82, 9], address: [223.6, 396.2, 310], suburb: [135.1, 375.3, 150], state: [351.3, 374.9, 90], postcode: [151.9, 354.6, 75], country: [375.4, 354.8, 125] },
+      { page: 2, surname: [143.2, 303.1, 145], givenName: [383.1, 302.8, 125], dob: [195.9, 282.2, 86], ratio: [159.3, 259, 42], nationality: [304.8, 259.1, 82], idType: [481.2, 259.1, 56], idNumber: [184.8, 237.7, 110], idExpiry: [439.5, 238.2, 82, 9], address: [223.6, 216.7, 310], suburb: [135.1, 195.4, 150], state: [351.3, 195.4, 90], postcode: [151.9, 175, 75], country: [375.4, 175.1, 125] }
+    ];
+
+    const SIGNATURE_DATES = [
+      { page: 1, x: 412, y: 100.7, width: 90 },
+      { page: 3, x: 412, y: 506.8, width: 90 }
+    ];
+
+    const form = document.getElementById("companyForm");
+    const peopleContainer = document.getElementById("peopleContainer");
+    const personCount = document.getElementById("personCount");
+    const statusEl = document.getElementById("status");
+    const resultLink = document.getElementById("resultLink");
+    let currentPdfUrl = "";
+
+    initialize();
+
+    function initialize() {
+      document.getElementById("openingDate").value = todayIso();
+      renderPeople();
+      personCount.addEventListener("change", syncPeopleVisibility);
+      document.getElementById("sameBusinessAddress").addEventListener("change", copyRegisteredAddress);
+      document.getElementById("registeredAddress").addEventListener("input", () => {
+        if (document.getElementById("sameBusinessAddress").checked) copyRegisteredAddress();
+      });
+      document.getElementById("generatePdf").addEventListener("click", generatePdf);
+      form.addEventListener("reset", () => {
+        setTimeout(() => {
+          document.getElementById("openingDate").value = todayIso();
+          personCount.value = "1";
+          syncPeopleVisibility();
+          statusEl.textContent = "";
+          statusEl.classList.remove("success");
+          clearResultLink();
+        }, 0);
+      });
+    }
+
+    function renderPeople() {
+      peopleContainer.innerHTML = "";
+      for (let i = 1; i <= 3; i += 1) {
+        const fieldset = document.createElement("fieldset");
+        fieldset.className = "person";
+        fieldset.dataset.person = String(i);
+        fieldset.innerHTML = `<legend>?????? ${i} / Person ${i}</legend><div class="grid three">${PERSON_FIELDS.map(([key, label, type, required, span]) => {
+          const id = `person${i}_${key}`;
+          const attrs = [
+            `id="${id}"`,
+            `data-key="${key}"`,
+            type === "number" ? `min="0" max="100" step="0.01"` : "",
+            required ? "data-required=\"true\"" : "",
+            key === "country" ? "value=\"AUSTRALIA\"" : "",
+            key === "idType" ? "value=\"Passport\"" : ""
+          ].filter(Boolean).join(" ");
+          return `<div class="field ${span}"><label for="${id}">${label}${required ? " *" : ""}</label><input type="${type}" ${attrs} /></div>`;
+        }).join("")}</div>`;
+        peopleContainer.appendChild(fieldset);
+      }
+      syncPeopleVisibility();
+    }
+
+    function syncPeopleVisibility() {
+      const count = Number(personCount.value);
+      document.querySelectorAll(".person").forEach((fieldset) => {
+        const visible = Number(fieldset.dataset.person) <= count;
+        fieldset.hidden = !visible;
+        fieldset.querySelectorAll("input").forEach((input) => {
+          input.required = visible && input.dataset.required === "true";
+        });
+      });
+    }
+
+    function copyRegisteredAddress() {
+      const businessAddress = document.getElementById("businessAddress");
+      if (document.getElementById("sameBusinessAddress").checked) {
+        businessAddress.value = document.getElementById("registeredAddress").value;
+      }
+    }
+
+    async function generatePdf() {
+      statusEl.textContent = "";
+      statusEl.classList.remove("success");
+      clearResultLink();
+      if (!form.reportValidity()) return;
+      if (!window.PDFLib) {
+        statusEl.textContent = "PDF library failed to load.";
+        return;
+      }
+      const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+
+      const companyData = collectCompanyData();
+      const people = collectPeople();
+      const openingDate = formatDateSlash(document.getElementById("openingDate").value);
+      const warnings = [];
+
+      try {
+        const templateBytes = await fetch(`company-template.pdf?v=${Date.now()}`).then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.arrayBuffer();
+        });
+        const pdfDoc = await PDFDocument.load(templateBytes);
+        const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+        const pages = pdfDoc.getPages();
+        const textColor = rgb(0, 0, 0);
+
+        const drawField = (pageIndex, text, position, options = {}) => {
+          const page = pages[pageIndex];
+          const size = options.size || position.size || 10;
+          const width = options.width || position.width || 120;
+          const value = preparePdfText(text, warnings);
+          if (!value) return;
+          const fittedSize = fitFontSize(font, value, width, size, 6.5);
+          page.drawText(value, {
+            x: position.x,
+            y: position.y,
+            size: fittedSize,
+            font,
+            color: textColor
+          });
+        };
+
+        Object.entries(COMPANY_POSITIONS).forEach(([key, position]) => {
+          const value = key === "incorporationDate"
+            ? formatDateSlash(companyData[key])
+            : companyData[key];
+          drawField(position.page, value, position);
+        });
+
+        people.forEach((person, index) => {
+          const directorMap = DIRECTOR_POSITIONS[index];
+          const shareholderMap = SHAREHOLDER_POSITIONS[index];
+
+          drawPersonFields(drawField, directorMap, {
+            ...person,
+            dob: formatDateSlash(person.dob)
+          }, ["surname", "givenName", "dob", "mobile", "address", "suburb", "state", "postcode", "country", "phone", "email"]);
+
+          drawPersonFields(drawField, shareholderMap, {
+            ...person,
+            dob: formatDateSlash(person.dob),
+            ratio: stripPercent(person.ratio),
+            idExpiry: formatDateSlash(person.idExpiry)
+          }, ["surname", "givenName", "dob", "ratio", "nationality", "idType", "idNumber", "idExpiry", "address", "suburb", "state", "postcode", "country"]);
+        });
+
+        SIGNATURE_DATES.forEach((position) => drawField(position.page, openingDate, position, { size: 10 }));
+
+        const pdfBytes = await pdfDoc.save();
+        const blob = new Blob([pdfBytes], { type: "application/pdf" });
+        const filename = `??????????????????-${safeFilename(companyData.companyName)}.pdf`;
+        currentPdfUrl = URL.createObjectURL(blob);
+        resultLink.href = currentPdfUrl;
+        resultLink.download = filename;
+        resultLink.hidden = false;
+
+        const a = resultLink.cloneNode(true);
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        if (warnings.length) {
+          statusEl.textContent = "PDF ?????????????????????????????????????????? PDF???";
+        } else {
+          statusEl.textContent = "PDF ????????????";
+          statusEl.classList.add("success");
+        }
+      } catch (error) {
+        console.error(error);
+        statusEl.textContent = `???????????????${error.message}`;
+      }
+    }
+
+    function drawPersonFields(drawField, positionMap, data, keys) {
+      keys.forEach((key) => {
+        const coords = positionMap[key];
+        if (!coords) return;
+        drawField(positionMap.page, data[key], {
+          x: coords[0],
+          y: coords[1],
+          width: coords[2],
+          size: coords[3]
+        });
+      });
+    }
+
+    function clearResultLink() {
+      if (currentPdfUrl) {
+        URL.revokeObjectURL(currentPdfUrl);
+        currentPdfUrl = "";
+      }
+      resultLink.removeAttribute("href");
+      resultLink.removeAttribute("download");
+      resultLink.hidden = true;
+    }
+
+    function collectCompanyData() {
+      return {
+        companyName: valueOf("companyName"),
+        acnAbn: valueOf("acnAbn"),
+        incorporationDate: valueOf("incorporationDate"),
+        registeredAddress: valueOf("registeredAddress"),
+        businessAddress: valueOf("businessAddress"),
+        businessPhone: valueOf("businessPhone"),
+        companyEmail: valueOf("companyEmail"),
+        businessScope: valueOf("businessScope")
+      };
+    }
+
+    function collectPeople() {
+      const count = Number(personCount.value);
+      const people = [];
+      for (let i = 1; i <= count; i += 1) {
+        const person = {};
+        PERSON_FIELDS.forEach(([key]) => {
+          person[key] = valueOf(`person${i}_${key}`);
+        });
+        people.push(person);
+      }
+      return people;
+    }
+
+    function valueOf(id) {
+      const el = document.getElementById(id);
+      return el ? String(el.value || "").trim() : "";
+    }
+
+    function todayIso() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function formatDateSlash(isoDate) {
+      const parts = splitIsoDate(isoDate);
+      return parts ? `${parts.dd}/${parts.mm}/${parts.yyyy}` : "";
+    }
+
+    function splitIsoDate(value) {
+      const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!match) return null;
+      return { yyyy: match[1], mm: match[2], dd: match[3] };
+    }
+
+    function stripPercent(value) {
+      return String(value || "").replace(/%/g, "").trim();
+    }
+
+    function preparePdfText(value, warnings) {
+      const original = String(value || "").replace(/\s+/g, " ").trim();
+      const cleaned = original.replace(/[^\x20-\x7E\xA0-\xFF]/g, "");
+      if (cleaned !== original) warnings.push(original);
+      return cleaned;
+    }
+
+    function fitFontSize(font, text, width, startSize, minSize) {
+      let size = startSize;
+      while (size > minSize && font.widthOfTextAtSize(text, size) > width) {
+        size -= 0.25;
+      }
+      return Math.max(size, minSize);
+    }
+
+    function safeFilename(value) {
+      return String(value || "company")
+        .replace(/[\\/:*?"<>|]+/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 100) || "company";
+    }
+  </script>
+</body>
+</html>
+
