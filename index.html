@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>?????????????????????????????????</title>
+  <title>公司客户开户表自动填写</title>
   <script src="pdf-lib.min.js"></script>
   <style>
     :root {
@@ -273,21 +273,21 @@
   <main>
     <header>
       <div>
-        <h1>?????????????????????</h1>
+        <h1>公司客户开户表</h1>
         <p class="subtitle">Corporate Customer Registration Form</p>
       </div>
     </header>
 
     <form id="companyForm">
       <section>
-        <h2>????????????</h2>
+        <h2>基本设置</h2>
         <div class="toolbar">
           <div class="field">
-            <label for="openingDate">???????????? / Opening Date *</label>
+            <label for="openingDate">开户日期 / Opening Date *</label>
             <input type="date" id="openingDate" required />
           </div>
           <div class="field">
-            <label for="personCount">??????/???????????? / People *</label>
+            <label for="personCount">董事/股东人数 / People *</label>
             <select id="personCount" required>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -299,78 +299,78 @@
       </section>
 
       <section>
-        <h2>Section A ????????????</h2>
+        <h2>Section A 公司信息</h2>
         <div class="grid">
           <div class="field span-2">
-            <label for="companyName">Full Name as shown on Certificate of Incorporation / ??????????????? *</label>
+            <label for="companyName">Full Name as shown on Certificate of Incorporation / 公司注册名 *</label>
             <input id="companyName" autocomplete="organization" required />
           </div>
           <div class="field">
-            <label for="acnAbn">ACN/ABN / ????????? *</label>
+            <label for="acnAbn">ACN/ABN / 公司号 *</label>
             <input id="acnAbn" required />
           </div>
           <div class="field">
-            <label for="incorporationDate">Date of Incorporation / ???????????? *</label>
+            <label for="incorporationDate">Date of Incorporation / 注册日期 *</label>
             <input type="date" id="incorporationDate" required />
           </div>
           <div class="field span-2">
-            <label for="registeredAddress">Registered Office Address / ???????????? *</label>
+            <label for="registeredAddress">Registered Office Address / 注册地址 *</label>
             <input id="registeredAddress" required />
           </div>
           <div class="field span-2">
-            <label for="businessAddress">Principle Business Address / ???????????? *</label>
+            <label for="businessAddress">Principle Business Address / 营业地址 *</label>
             <input id="businessAddress" required />
           </div>
           <div class="checkline span-2">
             <input type="checkbox" id="sameBusinessAddress" />
-            <label for="sameBusinessAddress">???????????????????????????</label>
+            <label for="sameBusinessAddress">营业地址同注册地址</label>
           </div>
           <div class="field">
-            <label for="businessPhone">Business Phone / ???????????? *</label>
+            <label for="businessPhone">Business Phone / 办公电话 *</label>
             <input id="businessPhone" required />
           </div>
           <div class="field">
-            <label for="companyEmail">Email Address / ???????????? *</label>
+            <label for="companyEmail">Email Address / 电子邮件 *</label>
             <input type="email" id="companyEmail" required />
           </div>
           <div class="field span-2">
-            <label for="businessScope">Company Business Scope / ?????????????????? *</label>
+            <label for="businessScope">Company Business Scope / 公司营业范围 *</label>
             <input id="businessScope" required />
           </div>
         </div>
       </section>
 
       <section>
-        <h2>Section B / D ?????????????????????</h2>
+        <h2>Section B / D 董事及股东信息</h2>
         <div class="people" id="peopleContainer"></div>
       </section>
 
       <div class="actions">
-        <a id="resultLink" class="result-link" hidden target="_blank" rel="noopener">?????? / ?????? PDF</a>
-        <button type="reset" class="secondary">??????</button>
-        <button type="button" class="primary" id="generatePdf">?????? PDF</button>
+        <a id="resultLink" class="result-link" hidden target="_blank" rel="noopener">打开 / 下载 PDF</a>
+        <button type="reset" class="secondary">清空</button>
+        <button type="button" class="primary" id="generatePdf">生成 PDF</button>
       </div>
     </form>
   </main>
 
   <script>
     const PERSON_FIELDS = [
-      ["surname", "Surname / ???", "text", true, ""],
-      ["givenName", "Given Name / ???", "text", true, ""],
-      ["dob", "Date of Birth / ????????????", "date", true, ""],
-      ["mobile", "Mobile / ??????", "text", false, ""],
-      ["address", "Residential Address / ????????????", "text", true, "span-2"],
-      ["suburb", "Suburb / ???", "text", true, ""],
-      ["state", "State / ???", "text", true, ""],
-      ["postcode", "Postcode / ??????", "text", true, ""],
-      ["country", "Country / ??????", "text", true, ""],
-      ["phone", "Home/Biz Number / ??????/????????????", "text", false, ""],
-      ["email", "Email / ????????????", "email", false, "span-2"],
-      ["ratio", "Ratio / ???????????? %", "number", true, ""],
-      ["nationality", "Nationality / ??????", "text", true, ""],
-      ["idType", "ID Type / ????????????", "text", true, ""],
-      ["idNumber", "ID Number / ????????????", "text", true, ""],
-      ["idExpiry", "ID Expire Date / ??????????????????", "date", true, ""]
+      ["surname", "Surname / 姓", "text", true, ""],
+      ["givenName", "Given Name / 名", "text", true, ""],
+      ["dob", "Date of Birth / 出生日期", "date", true, ""],
+      ["mobile", "Mobile / 手机", "text", false, ""],
+      ["address", "Residential Address / 家庭住址", "text", true, "span-2"],
+      ["suburb", "Suburb / 区", "text", true, ""],
+      ["state", "State / 州", "text", true, ""],
+      ["postcode", "Postcode / 邮编", "text", true, ""],
+      ["country", "Country / 国家", "text", true, ""],
+      ["phone", "Home/Biz Number / 家庭/工作电话", "text", false, ""],
+      ["email", "Email / 电子邮件", "email", false, "span-2"],
+      ["ratio", "Ratio / 持股比例 %", "number", true, ""],
+      ["nationality", "Nationality / 国籍", "text", true, ""],
+      ["idType", "ID Type / 证件类型", "text", true, ""],
+      ["idNumber", "ID Number / 证件号码", "text", true, ""],
+      ["idExpiry", "ID Expire Date / 证件有效期至", "date", true, ""]
     ];
 
     const COMPANY_POSITIONS = {
@@ -437,7 +437,7 @@
         const fieldset = document.createElement("fieldset");
         fieldset.className = "person";
         fieldset.dataset.person = String(i);
-        fieldset.innerHTML = `<legend>?????? ${i} / Person ${i}</legend><div class="grid three">${PERSON_FIELDS.map(([key, label, type, required, span]) => {
+        fieldset.innerHTML = `<legend>人员 ${i} / Person ${i}</legend><div class="grid three">${PERSON_FIELDS.map(([key, label, type, required, span]) => {
           const id = `person${i}_${key}`;
           const attrs = [
             `id="${id}"`,
@@ -542,7 +542,7 @@
 
         const pdfBytes = await pdfDoc.save();
         const blob = new Blob([pdfBytes], { type: "application/pdf" });
-        const filename = `??????????????????-${safeFilename(companyData.companyName)}.pdf`;
+        const filename = `公司开户表格-${safeFilename(companyData.companyName)}.pdf`;
         currentPdfUrl = URL.createObjectURL(blob);
         resultLink.href = currentPdfUrl;
         resultLink.download = filename;
@@ -555,14 +555,14 @@
         a.remove();
 
         if (warnings.length) {
-          statusEl.textContent = "PDF ?????????????????????????????????????????? PDF???";
+          statusEl.textContent = "PDF 已生成；部分非英文字符未写入 PDF。";
         } else {
-          statusEl.textContent = "PDF ????????????";
+          statusEl.textContent = "PDF 已生成。";
           statusEl.classList.add("success");
         }
       } catch (error) {
         console.error(error);
-        statusEl.textContent = `???????????????${error.message}`;
+        statusEl.textContent = `生成失败：${error.message}`;
       }
     }
 
@@ -668,4 +668,3 @@
   </script>
 </body>
 </html>
-
