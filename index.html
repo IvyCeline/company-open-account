@@ -168,6 +168,40 @@
       font-weight: 700;
     }
 
+    .section-subtitle {
+      grid-column: 1 / -1;
+      margin: 4px 0 0;
+      color: var(--brand);
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .checkbox-grid {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 15px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 36px;
+    }
+
+    .checkbox-item input {
+      width: 18px;
+      min-height: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+    }
+
+    .checkbox-item label {
+      margin: 0;
+      font-weight: bold;
+    }
+
     .people {
       display: grid;
       gap: 15px;
@@ -248,7 +282,8 @@
 
       .toolbar,
       .grid,
-      .grid.three {
+      .grid.three,
+      .checkbox-grid {
         grid-template-columns: 1fr;
       }
 
@@ -337,11 +372,57 @@
             <label for="businessScope">Company Business Scope / 公司营业范围 *</label>
             <input id="businessScope" required />
           </div>
+
+          <h3 class="section-subtitle">Company Documents 公司证明文件</h3>
+          <div class="checkbox-grid">
+            <div class="checkbox-item">
+              <input type="checkbox" id="docCertificate" checked />
+              <label for="docCertificate">Certificate of Incorporation / 公司注册证书</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="docAsic" checked />
+              <label for="docAsic">ASIC Extract / ACN or ABN / 公司摘录或号码证明</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="docDirectorId" checked />
+              <label for="docDirectorId">Company Director Photo ID / 公司董事身份证明</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="docShareholderId" checked />
+              <label for="docShareholderId">Shareholder ID / 股东身份证明</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="docAddressProof" checked />
+              <label for="docAddressProof">Proof of Registered / Business Address / 注册或营业地址证明</label>
+            </div>
+          </div>
+
+          <h3 class="section-subtitle">Bank Details 银行信息</h3>
+          <div class="field">
+            <label for="bankName">Bank Name / 银行名称</label>
+            <input id="bankName" />
+          </div>
+          <div class="field">
+            <label for="accountName">Account Name / 账户名称</label>
+            <input id="accountName" />
+          </div>
+          <div class="field">
+            <label for="bsb">BSB / 支行码</label>
+            <input id="bsb" />
+          </div>
+          <div class="field">
+            <label for="accountNo">A/C No. / 账号号码</label>
+            <input id="accountNo" />
+          </div>
+          <div class="field span-2">
+            <label for="swift">Swift/BIC / 国际代码</label>
+            <input id="swift" />
+          </div>
         </div>
       </section>
 
       <section>
-        <h2>Section B / D 董事及股东信息</h2>
+        <h2>Section B / C 董事及股东信息</h2>
         <div class="people" id="peopleContainer"></div>
       </section>
 
@@ -374,31 +455,47 @@
     ];
 
     const COMPANY_POSITIONS = {
-      companyName: { page: 0, x: 78, y: 614.7, width: 430, size: 10.5 },
-      acnAbn: { page: 0, x: 168, y: 594.2, width: 155 },
-      incorporationDate: { page: 0, x: 240, y: 571.5, width: 95 },
-      registeredAddress: { page: 0, x: 251, y: 549.8, width: 286 },
-      businessAddress: { page: 0, x: 254, y: 523.6, width: 282 },
-      businessPhone: { page: 0, x: 206, y: 496.9, width: 130 },
-      companyEmail: { page: 0, x: 199, y: 474.6, width: 320 },
-      businessScope: { page: 0, x: 273, y: 453.7, width: 250 }
+      companyName: { page: 0, x: 44.2, y: 575, width: 165, size: 9 },
+      acnAbn: { page: 0, x: 216.2, y: 575, width: 160, size: 9 },
+      incorporationDate: { page: 0, x: 388.1, y: 575, width: 150, size: 9 },
+      registeredAddress: { page: 0, x: 44.2, y: 527, width: 500, size: 9 },
+      businessAddress: { page: 0, x: 44.2, y: 479, width: 500, size: 9 },
+      businessPhone: { page: 0, x: 44.2, y: 431, width: 160, size: 9 },
+      companyEmail: { page: 0, x: 216.2, y: 431, width: 165, size: 9 },
+      businessScope: { page: 0, x: 388.1, y: 431, width: 150, size: 9 }
+    };
+
+    const DOCUMENT_POSITIONS = {
+      docCertificate: { page: 0, x: 44.9, y: 362.6 },
+      docAsic: { page: 0, x: 302.8, y: 362.6 },
+      docDirectorId: { page: 0, x: 44.9, y: 339.9 },
+      docShareholderId: { page: 0, x: 302.8, y: 339.9 },
+      docAddressProof: { page: 0, x: 44.9, y: 317.2 }
+    };
+
+    const BANK_POSITIONS = {
+      bankName: { page: 0, x: 44.2, y: 232, width: 98, size: 8.5 },
+      accountName: { page: 0, x: 147.4, y: 232, width: 103, size: 8.5 },
+      bsb: { page: 0, x: 255.7, y: 232, width: 78, size: 8.5 },
+      accountNo: { page: 0, x: 338.3, y: 232, width: 103, size: 8.5 },
+      swift: { page: 0, x: 446.6, y: 232, width: 92, size: 8.5 }
     };
 
     const DIRECTOR_POSITIONS = [
-      { page: 0, surname: [143.2, 386.9, 145], givenName: [383.1, 386.9, 125], dob: [195.9, 364.7, 86], mobile: [371.1, 364.7, 130], address: [223.6, 343, 310], suburb: [135.1, 321.8, 150], state: [351.3, 321.8, 90], postcode: [151.8, 301.5, 75], country: [375.4, 301.6, 125], phone: [245.9, 280.4, 130], email: [160.8, 259, 360] },
-      { page: 0, surname: [143.2, 196.6, 145], givenName: [383.1, 196.6, 125], dob: [195.9, 174.4, 86], mobile: [371.1, 174.4, 130], address: [223.6, 152.7, 310], suburb: [135.1, 131.4, 150], state: [351.3, 131.4, 90], postcode: [151.8, 111.1, 75], country: [375.4, 111.1, 125], phone: [245.9, 89.9, 130], email: [160.8, 68.7, 360] },
-      { page: 1, surname: [143.2, 720.6, 145], givenName: [383.1, 720.6, 125], dob: [195.9, 698.4, 86], mobile: [371.1, 698.4, 130], address: [223.6, 676.7, 310], suburb: [135.1, 655.4, 150], state: [351.3, 655.4, 90], postcode: [151.8, 635.3, 75], country: [375.4, 635.3, 125], phone: [245.9, 614, 130], email: [160.8, 592.7, 360] }
+      { page: 1, surname: [44.2, 598, 125], givenName: [173.2, 598, 125], dob: [302.1, 598, 125], mobile: [431.1, 598, 112], address: [44.2, 558, 500], suburb: [44.2, 515, 125], state: [173.2, 515, 125], postcode: [302.1, 515, 125], country: [431.1, 515, 112], phone: [44.2, 475, 250], email: [302.1, 475, 245] },
+      { page: 1, surname: [44.2, 403, 125], givenName: [173.2, 403, 125], dob: [302.1, 403, 125], mobile: [431.1, 403, 112], address: [44.2, 363, 500], suburb: [44.2, 320, 125], state: [173.2, 320, 125], postcode: [302.1, 320, 125], country: [431.1, 320, 112], phone: [44.2, 280, 250], email: [302.1, 280, 245] },
+      { page: 1, surname: [44.2, 208, 125], givenName: [173.2, 208, 125], dob: [302.1, 208, 125], mobile: [431.1, 208, 112], address: [44.2, 168, 500], suburb: [44.2, 125, 125], state: [173.2, 125, 125], postcode: [302.1, 125, 125], country: [431.1, 125, 112], phone: [44.2, 85, 250], email: [302.1, 85, 245] }
     ];
 
     const SHAREHOLDER_POSITIONS = [
-      { page: 2, surname: [143.2, 660.2, 145], givenName: [383.1, 660.2, 125], dob: [195.9, 638, 86], ratio: [159.3, 616.2, 42], nationality: [304.8, 616.3, 82], idType: [481.2, 616.3, 56], idNumber: [184.8, 595.1, 110], idExpiry: [439.5, 596.3, 82, 9], address: [223.6, 573.7, 310], suburb: [135.1, 552.3, 150], state: [351.3, 552.3, 90], postcode: [151.9, 532.1, 75], country: [375.4, 532.1, 125] },
-      { page: 2, surname: [143.2, 482.8, 145], givenName: [383.1, 482.6, 125], dob: [195.9, 461.9, 86], ratio: [159.3, 438.8, 42], nationality: [304.8, 438.9, 82], idType: [481.2, 438.9, 56], idNumber: [184.8, 417.6, 110], idExpiry: [439.5, 418, 82, 9], address: [223.6, 396.2, 310], suburb: [135.1, 375.3, 150], state: [351.3, 374.9, 90], postcode: [151.9, 354.6, 75], country: [375.4, 354.8, 125] },
-      { page: 2, surname: [143.2, 303.1, 145], givenName: [383.1, 302.8, 125], dob: [195.9, 282.2, 86], ratio: [159.3, 259, 42], nationality: [304.8, 259.1, 82], idType: [481.2, 259.1, 56], idNumber: [184.8, 237.7, 110], idExpiry: [439.5, 238.2, 82, 9], address: [223.6, 216.7, 310], suburb: [135.1, 195.4, 150], state: [351.3, 195.4, 90], postcode: [151.9, 175, 75], country: [375.4, 175.1, 125] }
+      { page: 2, surname: [44.2, 598, 125], givenName: [173.2, 598, 125], dob: [302.1, 598, 125], ratio: [431.1, 598, 112], nationality: [44.2, 558, 125], idType: [173.2, 558, 125], idNumber: [302.1, 558, 125], idExpiry: [431.1, 558, 112], address: [44.2, 518, 500], suburb: [44.2, 475, 125], state: [173.2, 475, 125], postcode: [302.1, 475, 125], country: [431.1, 475, 112] },
+      { page: 2, surname: [44.2, 403, 125], givenName: [173.2, 403, 125], dob: [302.1, 403, 125], ratio: [431.1, 403, 112], nationality: [44.2, 363, 125], idType: [173.2, 363, 125], idNumber: [302.1, 363, 125], idExpiry: [431.1, 363, 112], address: [44.2, 323, 500], suburb: [44.2, 280, 125], state: [173.2, 280, 125], postcode: [302.1, 280, 125], country: [431.1, 280, 112] },
+      { page: 2, surname: [44.2, 208, 125], givenName: [173.2, 208, 125], dob: [302.1, 208, 125], ratio: [431.1, 208, 112], nationality: [44.2, 168, 125], idType: [173.2, 168, 125], idNumber: [302.1, 168, 125], idExpiry: [431.1, 168, 112], address: [44.2, 128, 500], suburb: [44.2, 85, 125], state: [173.2, 85, 125], postcode: [302.1, 85, 125], country: [431.1, 85, 112] }
     ];
 
     const SIGNATURE_DATES = [
-      { page: 1, x: 412, y: 100.7, width: 90 },
-      { page: 3, x: 412, y: 506.8, width: 90 }
+      { page: 3, x: 441, y: 190, width: 90, size: 9 },
+      { page: 3, x: 441, y: 142, width: 90, size: 9 }
     ];
 
     const form = document.getElementById("companyForm");
@@ -514,11 +611,30 @@
           });
         };
 
+        const drawCheck = (pageIndex, checked, position) => {
+          if (!checked) return;
+          pages[pageIndex].drawText("X", {
+            x: position.x,
+            y: position.y,
+            size: 8,
+            font,
+            color: textColor
+          });
+        };
+
         Object.entries(COMPANY_POSITIONS).forEach(([key, position]) => {
           const value = key === "incorporationDate"
             ? formatDateSlash(companyData[key])
             : companyData[key];
           drawField(position.page, value, position);
+        });
+
+        Object.entries(DOCUMENT_POSITIONS).forEach(([key, position]) => {
+          drawCheck(position.page, checkedOf(key), position);
+        });
+
+        Object.entries(BANK_POSITIONS).forEach(([key, position]) => {
+          drawField(position.page, companyData[key], position);
         });
 
         people.forEach((person, index) => {
@@ -538,7 +654,9 @@
           }, ["surname", "givenName", "dob", "ratio", "nationality", "idType", "idNumber", "idExpiry", "address", "suburb", "state", "postcode", "country"]);
         });
 
-        SIGNATURE_DATES.forEach((position) => drawField(position.page, openingDate, position, { size: 10 }));
+        SIGNATURE_DATES.forEach((position, index) => {
+          if (index < people.length) drawField(position.page, openingDate, position, { size: position.size || 9 });
+        });
 
         const pdfBytes = await pdfDoc.save();
         const blob = new Blob([pdfBytes], { type: "application/pdf" });
@@ -598,7 +716,12 @@
         businessAddress: valueOf("businessAddress"),
         businessPhone: valueOf("businessPhone"),
         companyEmail: valueOf("companyEmail"),
-        businessScope: valueOf("businessScope")
+        businessScope: valueOf("businessScope"),
+        bankName: valueOf("bankName"),
+        accountName: valueOf("accountName"),
+        bsb: valueOf("bsb"),
+        accountNo: valueOf("accountNo"),
+        swift: valueOf("swift")
       };
     }
 
@@ -618,6 +741,11 @@
     function valueOf(id) {
       const el = document.getElementById(id);
       return el ? String(el.value || "").trim() : "";
+    }
+
+    function checkedOf(id) {
+      const el = document.getElementById(id);
+      return Boolean(el && el.checked);
     }
 
     function todayIso() {
