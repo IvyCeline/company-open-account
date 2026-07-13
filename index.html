@@ -370,7 +370,26 @@
           </div>
           <div class="field span-2">
             <label for="businessScope">Company Business Scope / 公司营业范围 *</label>
-            <input id="businessScope" required />
+            <select id="businessScope" required>
+              <option value="">请选择 / Please select</option>
+              <option value="Construction">Construction / 建筑工程</option>
+              <option value="Retail and E-commerce">Retail and E-commerce / 零售及电商</option>
+              <option value="Hospitality and Food Services">Hospitality and Food Services / 餐饮及酒店服务</option>
+              <option value="Import and Export Trading">Import and Export Trading / 进出口贸易</option>
+              <option value="Real Estate and Property Services">Real Estate and Property Services / 房地产及物业服务</option>
+              <option value="Professional Consulting Services">Professional Consulting Services / 专业咨询服务</option>
+              <option value="Information Technology">Information Technology / 信息技术</option>
+              <option value="Education and Training">Education and Training / 教育培训</option>
+              <option value="Healthcare and Allied Health">Healthcare and Allied Health / 医疗及健康服务</option>
+              <option value="Transportation and Logistics">Transportation and Logistics / 运输及物流</option>
+              <option value="Manufacturing">Manufacturing / 制造业</option>
+              <option value="Financial or Investment Services">Financial or Investment Services / 金融或投资服务</option>
+              <option value="Others">Others / 其他</option>
+            </select>
+          </div>
+          <div class="field span-2" id="businessScopeOtherWrap" hidden>
+            <label for="businessScopeOther">Other Business Scope / 其他营业范围 *</label>
+            <input id="businessScopeOther" />
           </div>
 
           <h3 class="section-subtitle">Company Documents 公司证明文件</h3>
@@ -515,12 +534,14 @@
       document.getElementById("registeredAddress").addEventListener("input", () => {
         if (document.getElementById("sameBusinessAddress").checked) copyRegisteredAddress();
       });
+      document.getElementById("businessScope").addEventListener("change", syncBusinessScopeOther);
       document.getElementById("generatePdf").addEventListener("click", generatePdf);
       form.addEventListener("reset", () => {
         setTimeout(() => {
           document.getElementById("openingDate").value = todayIso();
           personCount.value = "1";
           syncPeopleVisibility();
+          syncBusinessScopeOther();
           statusEl.textContent = "";
           statusEl.classList.remove("success");
           clearResultLink();
@@ -567,6 +588,15 @@
       if (document.getElementById("sameBusinessAddress").checked) {
         businessAddress.value = document.getElementById("registeredAddress").value;
       }
+    }
+
+    function syncBusinessScopeOther() {
+      const isOther = valueOf("businessScope") === "Others";
+      const wrap = document.getElementById("businessScopeOtherWrap");
+      const input = document.getElementById("businessScopeOther");
+      wrap.hidden = !isOther;
+      input.required = isOther;
+      if (!isOther) input.value = "";
     }
 
     async function generatePdf() {
@@ -716,7 +746,7 @@
         businessAddress: valueOf("businessAddress"),
         businessPhone: valueOf("businessPhone"),
         companyEmail: valueOf("companyEmail"),
-        businessScope: valueOf("businessScope"),
+        businessScope: businessScopeValue(),
         bankName: valueOf("bankName"),
         accountName: valueOf("accountName"),
         bsb: valueOf("bsb"),
@@ -746,6 +776,12 @@
     function checkedOf(id) {
       const el = document.getElementById(id);
       return Boolean(el && el.checked);
+    }
+
+    function businessScopeValue() {
+      return valueOf("businessScope") === "Others"
+        ? valueOf("businessScopeOther")
+        : valueOf("businessScope");
     }
 
     function todayIso() {
